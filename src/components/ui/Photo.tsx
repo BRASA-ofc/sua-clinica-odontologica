@@ -15,7 +15,7 @@ export function Photo({ src, alt, className = '', priority = false }: Props) {
       <div
         role="img"
         aria-label={alt}
-        className={`bg-[radial-gradient(circle_at_30%_20%,#ffffff,#d5eaf3_45%,#9fd0e2)] ${className}`}
+        className={`bg-[radial-gradient(circle_at_30%_20%,#2c3136,#1b1e21_55%,#101213)] ${className}`}
       />
     )
   }

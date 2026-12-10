@@ -1,60 +1,68 @@
 import { motion } from 'framer-motion'
-import { Award } from 'lucide-react'
 import { dentist } from '../data/clinic'
+import { CountUp } from '../components/ui/CountUp'
+import { Heading } from '../components/ui/Heading'
 import { Photo } from '../components/ui/Photo'
 import { Reveal } from '../components/ui/Reveal'
-import { SectionTitle } from '../components/aero/SectionTitle'
-import { CountUp } from '../components/aero/CountUp'
+
+const ease = [0.22, 1, 0.36, 1] as const
 
 export function Dentist() {
   return (
-    <section id="profissional" className="relative scroll-mt-24">
-      <div className="mx-auto max-w-6xl px-5 py-12 md:px-8">
-        <div className="glass grid grid-cols-1 items-center gap-10 overflow-hidden rounded-[2.25rem] p-4 md:p-6 lg:grid-cols-12 lg:gap-12">
-          <Reveal className="relative lg:col-span-5">
-            <div className="overflow-hidden rounded-[1.75rem]">
-              <Photo
-                src={dentist.portrait}
-                alt={dentist.portraitAlt}
-                className="aspect-[4/5] max-h-[560px] w-full object-cover object-[22%_18%] transition-transform duration-[1.4s] ease-out hover:scale-105"
-              />
-            </div>
-            <motion.div
-              className="glass float-a absolute right-4 bottom-4 flex items-center gap-2 rounded-full py-1.5 pr-4 pl-1.5 text-sm font-bold text-navy"
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4 }}
-            >
-              <span className="orb grid h-8 w-8 place-items-center text-white">
-                <Award size={15} aria-hidden="true" />
-              </span>
-              Responsável técnica
-            </motion.div>
-          </Reveal>
+    <section id="profissional" className="relative scroll-mt-20 bg-night" aria-labelledby="profissional-titulo">
+      <div className="mx-auto max-w-[1240px] px-5 py-28 md:px-10 md:py-32">
+        <Heading
+          id="profissional-titulo"
+          align="split"
+          kicker="Profissional"
+          title="Uma equipe para cuidar de você com calma"
+          text="Atendimento feito por quem ama o que faz: escuta, planejamento individual e explicações claras em cada etapa."
+        />
 
-          <div className="px-2 pb-4 lg:col-span-7 lg:pr-8">
+        <div className="mt-16 grid grid-cols-1 items-end gap-12 md:grid-cols-12">
+          <motion.figure
+            className="group relative overflow-hidden rounded-[10px] md:col-span-5 md:col-start-2 lg:col-span-4 lg:col-start-4"
+            initial={{ opacity: 0, y: 60 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 1.1, ease }}
+          >
+            <Photo
+              src={dentist.portrait}
+              alt={dentist.portraitAlt}
+              className="aspect-[9/14] w-full object-cover object-[22%_30%] grayscale-[35%] transition-all duration-[1.4s] ease-out group-hover:scale-105 group-hover:grayscale-0"
+            />
+            <div className="shade-bottom absolute inset-0" />
+            <figcaption className="absolute inset-x-0 bottom-0 p-7">
+              <p className="font-serif text-2xl sm:text-3xl">{dentist.name}</p>
+              <p className="mt-1 text-sm text-white/70">{dentist.role}</p>
+              <p className="mt-2 font-ui text-[0.62rem] font-semibold tracking-[0.16em] text-violet-soft uppercase">
+                {dentist.credential}
+              </p>
+            </figcaption>
+          </motion.figure>
+
+          <div className="md:col-span-6 lg:col-span-4">
             <Reveal>
-              <SectionTitle kicker="Quem cuida" title="Experiência com" highlight="cuidado humano." />
-              <p className="mt-5 max-w-lg text-lg leading-relaxed text-navy/70">{dentist.bio}</p>
+              <p className="font-serif text-2xl leading-snug text-white/90 italic">“{dentist.bio}”</p>
             </Reveal>
-            <Reveal delay={0.1} className="mt-8">
-              <p className="font-serif text-2xl font-medium text-navy">{dentist.name}</p>
-              <p className="mt-1 text-navy/65">{dentist.role}</p>
-              <p className="mt-1 text-xs font-bold tracking-[0.08em] text-navy/45 uppercase">{dentist.credential}</p>
-            </Reveal>
-            <Reveal delay={0.16} className="mt-8 flex flex-wrap items-center gap-8">
+            <Reveal delay={0.1} className="mt-10 grid grid-cols-2 gap-6 border-t border-white/10 pt-8">
               {dentist.stats.map((stat) => (
                 <div key={stat.label}>
-                  <p className="font-serif text-4xl font-medium text-sky">
+                  <p className="font-serif text-5xl text-violet-soft">
                     <CountUp value={stat.value} />
                   </p>
-                  <p className="text-sm text-navy/60">{stat.label}</p>
+                  <p className="mt-1 text-sm text-muted">{stat.label}</p>
                 </div>
               ))}
-              <ul className="flex flex-wrap gap-2">
+            </Reveal>
+            <Reveal delay={0.18}>
+              <ul className="mt-8 flex flex-wrap gap-2">
                 {dentist.highlights.map((item) => (
-                  <li key={item} className="rounded-full bg-sky/10 px-3.5 py-1.5 text-sm font-bold text-lagoon">
+                  <li
+                    key={item}
+                    className="rounded-full border border-white/15 px-4 py-1.5 font-ui text-[0.68rem] font-semibold tracking-[0.12em] text-white/85 uppercase"
+                  >
                     {item}
                   </li>
                 ))}

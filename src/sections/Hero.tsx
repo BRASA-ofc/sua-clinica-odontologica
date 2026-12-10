@@ -1,125 +1,187 @@
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, Clock3, MessageCircle, ShieldCheck, Star } from 'lucide-react'
-import { useRef } from 'react'
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { clinic, hero } from '../data/clinic'
-import { Photo } from '../components/ui/Photo'
+import { clinic, heroSlides } from '../data/clinic'
+import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 
 const ease = [0.22, 1, 0.36, 1] as const
+const INTERVAL = 7000
 
 export function Hero() {
+  const paused = usePrefersReducedMotion()
+  const [index, setIndex] = useState(0)
+  const [hover, setHover] = useState(false)
   const section = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end start'] })
-  const photoY = useTransform(scrollYProgress, [0, 1], [0, 60])
-  const photoScale = useTransform(scrollYProgress, [0, 1], [1, 1.06])
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '22%'])
+  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '40%'])
+  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0])
+
+  const go = useCallback((step: number) => {
+    setIndex((current) => (current + step + heroSlides.length) % heroSlides.length)
+  }, [])
+
+  useEffect(() => {
+    if (paused || hover) return
+    const timer = window.setTimeout(() => go(1), INTERVAL)
+    return () => window.clearTimeout(timer)
+  }, [index, paused, hover, go])
+
+  const slide = heroSlides[index]
 
   return (
-    <section ref={section} id="inicio" className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 pt-32 pb-16 md:px-8 lg:grid-cols-12 lg:gap-10 lg:pt-36 lg:pb-24">
-        <div className="lg:col-span-6">
-          <motion.span
-            className="kicker"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease }}
-          >
-            {hero.kicker}
-          </motion.span>
-
-          <motion.h1
-            className="mt-5 font-serif text-[clamp(2.6rem,5.4vw,4.4rem)] leading-[1.04] font-medium tracking-[-0.025em] text-navy"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.08, ease }}
-          >
-            {hero.titleStart} <span className="serif-em">{hero.titleEmphasis}</span> {hero.titleEnd}
-          </motion.h1>
-
-          <motion.p
-            className="mt-5 max-w-md text-lg leading-relaxed text-navy/70"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease }}
-          >
-            {hero.subtitle}
-          </motion.p>
-
+    <section
+      id="inicio"
+      ref={section}
+      aria-roledescription="carrossel"
+      aria-label="Destaques da clínica"
+      className="relative h-[100svh] min-h-[620px] overflow-hidden bg-night"
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+    >
+      {/* fotos de fundo com zoom lento e parallax */}
+      <motion.div className="absolute inset-0" style={{ y: bgY }}>
+        <AnimatePresence initial={false}>
           <motion.div
-            className="mt-8 flex flex-col gap-3 sm:flex-row"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3, ease }}
-          >
-            <Link to="/conversa" className="btn btn-solid group">
-              {hero.primary}
-              <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-            </Link>
-            <Link to="/conversa" className="btn btn-ghost">
-              <MessageCircle size={18} aria-hidden="true" />
-              {hero.secondary}
-            </Link>
-          </motion.div>
-
-          <motion.div
-            className="mt-8 flex items-center gap-3 text-sm text-navy/70"
+            key={slide.image}
+            className="absolute inset-0 overflow-hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.45 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.4, ease: 'easeInOut' }}
           >
-            <span className="flex text-amber-400" aria-hidden="true">
-              {Array.from({ length: 5 }, (_, i) => (
-                <Star key={i} size={16} fill="currentColor" strokeWidth={0} />
-              ))}
-            </span>
-            <span>
-              <strong className="text-navy">{hero.rating}</strong> · {hero.ratingNote}
-            </span>
+            <img
+              src={slide.image}
+              alt=""
+              className="ken-burns h-full w-full object-cover"
+              style={{ objectPosition: slide.position }}
+              loading="eager"
+              decoding="async"
+            />
           </motion.div>
+        </AnimatePresence>
+        {/* véus escuros, como na referência */}
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0)_0%,rgba(0,0,0,0.55)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-night to-transparent" />
+      </motion.div>
+
+      <motion.div
+        className="relative z-10 flex h-full flex-col items-center justify-center px-6 pt-16 text-center"
+        style={{ y: textY, opacity: fade }}
+      >
+        <h1 className="display text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[5.2rem]">
+          <motion.span
+            className="block"
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.1, ease, delay: 0.35 }}
+          >
+            Somos uma clínica
+          </motion.span>
+          <span className="block">
+            odontológica{' '}
+            <span className="relative inline-block overflow-hidden align-bottom">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={slide.word}
+                  className="inline-block"
+                  initial={{ y: '100%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  exit={{ y: '-100%', opacity: 0 }}
+                  transition={{ duration: 0.7, ease }}
+                >
+                  {slide.word}.
+                </motion.span>
+              </AnimatePresence>
+            </span>
+          </span>
+        </h1>
+
+        <div className="mt-6 h-12 sm:h-8">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.p
+              key={slide.subtitle}
+              className="max-w-xl text-base text-white/90 sm:text-lg"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.6, ease }}
+            >
+              {slide.subtitle}
+            </motion.p>
+          </AnimatePresence>
         </div>
 
         <motion.div
-          className="relative lg:col-span-6"
-          initial={{ opacity: 0, y: 30, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 1, delay: 0.15, ease }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease, delay: 0.8 }}
+          className="mt-10 flex flex-wrap items-center justify-center gap-3"
         >
-          <div className="relative overflow-hidden rounded-[2rem] shadow-[0_30px_70px_rgba(11,47,75,0.18)]">
-            <motion.div style={{ y: photoY, scale: photoScale }}>
-              <Photo src={hero.photo} alt={hero.photoAlt} priority className="aspect-[4/5] w-full object-cover sm:aspect-[5/4] lg:aspect-[4/5]" />
-            </motion.div>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/25 via-transparent to-white/10" />
-          </div>
-
-          {/* cartões flutuantes de vidro */}
-          <motion.div
-            className="glass float-a absolute -left-3 bottom-8 flex items-center gap-3 rounded-2xl px-4 py-3 sm:-left-8"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.7, ease }}
-          >
-            <span className="orb grid h-10 w-10 place-items-center text-white">
-              <Clock3 size={18} aria-hidden="true" />
-            </span>
-            <span className="text-sm">
-              <span className="block font-bold text-navy">Aberto hoje</span>
-              <span className="text-navy/60">{clinic.hours[0].time}</span>
-            </span>
-          </motion.div>
-          <motion.div
-            className="glass float-b absolute -right-3 top-8 flex items-center gap-3 rounded-2xl px-4 py-3 sm:-right-6"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.85, ease }}
-          >
-            <span className="orb grid h-10 w-10 place-items-center text-white">
-              <ShieldCheck size={18} aria-hidden="true" />
-            </span>
-            <span className="text-sm">
-              <span className="block font-bold text-navy">Plano por escrito</span>
-              <span className="text-navy/60">antes de começar</span>
-            </span>
-          </motion.div>
+          <Link to="/conversa" className="btn btn-violet">
+            Agende agora
+          </Link>
+          <a href="#clinica" className="btn btn-outline">
+            Conheça a clínica
+          </a>
         </motion.div>
+      </motion.div>
+
+      {/* setas */}
+      <button
+        type="button"
+        onClick={() => go(-1)}
+        className="absolute top-1/2 left-3 z-20 grid h-12 w-12 -translate-y-1/2 place-items-center text-white/80 transition hover:-translate-x-1 hover:text-white md:left-8"
+      >
+        <span className="sr-only">Slide anterior</span>
+        <ChevronLeft size={30} strokeWidth={1.4} aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        onClick={() => go(1)}
+        className="absolute top-1/2 right-3 z-20 grid h-12 w-12 -translate-y-1/2 place-items-center text-white/80 transition hover:translate-x-1 hover:text-white md:right-8"
+      >
+        <span className="sr-only">Próximo slide</span>
+        <ChevronRight size={30} strokeWidth={1.4} aria-hidden="true" />
+      </button>
+
+      {/* crédito + pontos */}
+      <div className="absolute inset-x-0 bottom-7 z-20 flex flex-col items-center gap-4 px-6">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.p
+            key={slide.credit}
+            className="text-center text-xs text-white/60"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            {slide.credit}
+          </motion.p>
+        </AnimatePresence>
+        <div className="flex items-center gap-2">
+          {heroSlides.map((item, i) => (
+            <button
+              key={item.word}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-current={i === index ? 'true' : undefined}
+              className="group grid h-6 w-6 place-items-center"
+            >
+              <span className="sr-only">Slide {i + 1}</span>
+              <span
+                className={`block h-1.5 rounded-full transition-all duration-500 ${
+                  i === index ? 'w-6 bg-white' : 'w-1.5 bg-white/40 group-hover:bg-white/70'
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+        <p className="sr-only" aria-live="polite">
+          Slide {index + 1} de {heroSlides.length}: clínica odontológica {slide.word}. {clinic.portfolioNote}
+        </p>
       </div>
     </section>
   )

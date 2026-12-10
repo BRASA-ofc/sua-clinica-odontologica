@@ -31,6 +31,63 @@ export const hero = {
   photoAlt: "Paciente sorrindo na cadeira enquanto conversa com a dentista.",
 }
 
+export const heroSlides = [
+  {
+    word: "diferente",
+    subtitle: "Atendimento humanizado, do jeito que você merece.",
+    image: "/images/smile.jpg",
+    position: "60% 30%",
+    credit: "Mariana S. – Paciente (depoimento fictício)",
+  },
+  {
+    word: "completa",
+    subtitle: "Todos os tratamentos em um só lugar, com plano explicado.",
+    image: "/images/clinic.jpg",
+    position: "50% 50%",
+    credit: "Consultório ilustrativo · imagem demonstrativa",
+  },
+  {
+    word: "moderna",
+    subtitle: "Exames digitais e planejamento visual do seu sorriso.",
+    image: "/images/digital.jpg",
+    position: "50% 40%",
+    credit: "Tecnologia digital · imagem demonstrativa",
+  },
+]
+
+export const studio = {
+  kicker: "Sua Clínica",
+  title: "Aqui tudo é pensado para fazer você sorrir",
+  text: "Esqueça aquele consultório tradicional que você conhece. Aqui, a gente quer que você se sinta bem e confortável o tempo inteiro. Cada detalhe foi pensado para que a sua experiência seja agradável e o resultado traga satisfação, alegria e saúde.",
+  cards: [
+    { title: "Instalações", text: "Ambiente claro, silencioso e acolhedor.", image: "/images/clinic.jpg", position: "35% 50%" },
+    { title: "Planejamento", text: "Plano por escrito, com opções e prazos.", image: "/images/consult.jpg", position: "40% 50%" },
+    { title: "Especialistas", text: "Equipe que explica cada etapa com calma.", image: "/images/dentist.jpg", position: "45% 50%" },
+    { title: "Tecnologia", text: "Imagens digitais para decidir junto com você.", image: "/images/scan.jpg", position: "60% 50%" },
+  ],
+}
+
+export const differentials = {
+  kicker: "Diferenciais",
+  title: "Odontologia digital",
+  titleEnd: "sem pressa",
+  text: "Exames e planejamento digital para você enxergar o tratamento antes de começar. Ideal para quem:",
+  audience: ["Tem rotina corrida", "Quer entender cada etapa", "Tem medo de dentista", "Prefere horários estendidos"],
+  cards: [
+    { title: "Escaneamento digital", text: "Moldagem sem massa: imagens rápidas e confortáveis." },
+    { title: "Plano visual", text: "Você vê as etapas e as opções antes de decidir." },
+    { title: "Veja como vai ficar", text: "Simulação do resultado para alinhar expectativas." },
+    { title: "Valores claros", text: "Orçamento por escrito, sem surpresas no caminho." },
+  ],
+  gallery: [
+    { image: "/images/clinic.jpg", alt: "Consultório claro com cadeira odontológica." },
+    { image: "/images/consult.jpg", alt: "Dentista mostra uma radiografia para a paciente." },
+    { image: "/images/scan.jpg", alt: "Reconstrução digital de dentes em tela." },
+    { image: "/images/cleaning.jpg", alt: "Limpeza profissional em andamento." },
+    { image: "/images/align.jpg", alt: "Alinhador transparente sendo posicionado." },
+  ],
+}
+
 export const benefits = [
   { title: "Sem julgamentos", text: "Atendimento acolhedor do começo ao fim." },
   { title: "Plano explicado", text: "Você entende cada etapa antes de começar." },
@@ -153,6 +210,8 @@ export const chatCopy = {
 
 export const sections = [
   { id: "inicio", label: "Início" },
+  { id: "clinica", label: "A clínica" },
+  { id: "diferenciais", label: "Diferenciais" },
   { id: "tratamentos", label: "Tratamentos" },
   { id: "como-funciona", label: "Como funciona" },
   { id: "profissional", label: "Profissional" },
@@ -162,9 +221,9 @@ export const sections = [
 ] as const
 
 export const navLinks = [
+  { id: "clinica", label: "A clínica" },
+  { id: "diferenciais", label: "Diferenciais" },
   { id: "tratamentos", label: "Tratamentos" },
-  { id: "como-funciona", label: "Como funciona" },
   { id: "profissional", label: "Profissional" },
-  { id: "depoimentos", label: "Depoimentos" },
   { id: "contato", label: "Contato" },
 ] as const

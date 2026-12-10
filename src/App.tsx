@@ -39,17 +39,15 @@ export default function App() {
         {chatOpen ? (
           <motion.div
             key="conversa"
-            className="aero-sky fixed inset-0 z-[80]"
+            className="hex-bg fixed inset-0 z-[80]"
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 18 }}
             transition={{ duration: 0.45, ease }}
           >
             <div className="mx-auto flex h-full w-full max-w-md flex-col md:py-6">
-              <p className="hidden px-2 pb-3 text-center text-xs font-bold tracking-[0.18em] text-navy/70 uppercase md:block">
-                Simulação de conversa
-              </p>
-              <div className="min-h-0 flex-1 overflow-hidden md:rounded-[1.6rem] md:border md:border-white/80 md:shadow-[0_30px_80px_rgba(10,70,130,0.3)]">
+              <p className="kicker hidden px-2 pb-3 text-center md:block">Simulação de conversa</p>
+              <div className="min-h-0 flex-1 overflow-hidden md:rounded-[12px] md:border md:border-white/10 md:shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
                 <ChatPage />
               </div>
             </div>

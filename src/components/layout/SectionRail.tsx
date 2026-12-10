@@ -1,25 +1,26 @@
-import { motion } from 'framer-motion'
 import { sections } from '../../data/clinic'
 import { useActiveSection } from '../../hooks/useActiveSection'
 
+/** Pontos verticais à direita, como na referência. */
 export function SectionRail() {
   const active = useActiveSection()
 
   return (
-    <nav className="glass fixed top-1/2 right-4 z-30 hidden -translate-y-1/2 flex-col gap-3 rounded-full p-2 lg:flex" aria-label="Progresso da página">
+    <nav className="fixed top-1/2 right-5 z-30 hidden -translate-y-1/2 flex-col gap-1 lg:flex" aria-label="Seções da página">
       {sections.map((section) => (
         <a
           key={section.id}
           href={`#${section.id}`}
           aria-label={section.label}
           aria-current={active === section.id ? 'true' : undefined}
-          className="group relative grid h-4 w-4 place-items-center"
+          className="group relative grid h-5 w-5 place-items-center"
         >
-          <span className="h-2 w-2 rounded-full bg-white/90 shadow-inner ring-1 ring-sky/40 transition-transform group-hover:scale-150" />
-          {active === section.id ? (
-            <motion.span layoutId="rail-orb" className="orb absolute inset-0" transition={{ type: 'spring', stiffness: 380, damping: 24 }} />
-          ) : null}
-          <span className="pointer-events-none absolute right-7 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold whitespace-nowrap text-navy opacity-0 shadow transition-opacity group-hover:opacity-100">
+          <span
+            className={`block rounded-full shadow-[0_0_0_1px_rgba(0,0,0,0.25)] transition-all duration-300 ${
+              active === section.id ? 'h-2.5 w-2.5 bg-white' : 'h-1.5 w-1.5 bg-white/45 group-hover:bg-white'
+            }`}
+          />
+          <span className="pointer-events-none absolute right-7 rounded-sm bg-violet px-2.5 py-1 font-ui text-[0.65rem] font-semibold tracking-[0.1em] whitespace-nowrap text-white uppercase opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 translate-x-2">
             {section.label}
           </span>
         </a>

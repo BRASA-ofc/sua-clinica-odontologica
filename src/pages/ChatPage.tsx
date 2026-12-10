@@ -140,7 +140,7 @@ export function ChatPage() {
           <span className="hidden sm:inline">Voltar para a clínica</span>
           <span className="sr-only sm:hidden">Voltar para a clínica</span>
         </Link>
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-enamel text-navy">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-coal">
           <WhatsAppIcon className="h-5 w-5 text-[#128C7E]" />
         </span>
         <span className="min-w-0">

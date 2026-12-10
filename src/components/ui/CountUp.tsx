@@ -10,18 +10,16 @@ export function CountUp({ value, pad = 0, duration = 1.6 }: { value: number; pad
   const [shown, setShown] = useState(0)
 
   useEffect(() => {
-    if (!inView) return
-    if (paused) {
-      setShown(value)
-      return
-    }
+    if (!inView || paused) return
     const controls = animate(0, value, { duration, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => setShown(Math.round(v)) })
     return () => controls.stop()
   }, [inView, paused, value, duration])
 
+  const display = paused ? value : shown
+
   return (
     <span ref={ref} className="tabular-nums">
-      {String(shown).padStart(pad, '0')}
+      {String(display).padStart(pad, '0')}
     </span>
   )
 }
